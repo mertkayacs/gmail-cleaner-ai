@@ -1,202 +1,145 @@
-# gmail-cleaner-ai
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/svg/gmail-cleaner-ai-logo-on-dark.svg">
+    <img src="docs/brand/svg/gmail-cleaner-ai-logo-on-light.svg" alt="Gmail Cleaner AI" width="320">
+  </picture>
+</p>
 
-[![tests](https://github.com/mertkayacs/gmail-cleaner-ai/actions/workflows/test.yml/badge.svg)](https://github.com/mertkayacs/gmail-cleaner-ai/actions/workflows/test.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<h1 align="center">Triage thousands of mails by sender. Keep the ones that matter.</h1>
 
-> Clean up multiple Gmail accounts with whichever LLM you trust.
+<p align="center">
+  Sender-level Gmail cleanup with the LLM of your choice.<br>
+  <b>IMAP with App Passwords. Three privacy modes. Undo included.</b>
+</p>
 
-You have several Gmail accounts. Each holds thousands of mails. Most of it is marketing, automated notifications, or newsletters you stopped reading. Manually triaging each account takes hours and never finishes.
+<p align="center">
+  <a href="CHANGELOG.md"><img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-9E3B2E?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python%203.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white">
+  <img alt="33 passing tests" src="https://img.shields.io/badge/tests-33%20passing-2F6B4F?style=flat-square">
+  <a href="https://github.com/mertkayacs/gmail-cleaner-ai"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/gmail-cleaner-ai?style=flat-square&logo=github&color=8A6D3B"></a>
+</p>
 
-`gmail-cleaner-ai` reads your accounts via IMAP, classifies senders with an LLM you pick (Anthropic, OpenAI, Gemini, or any open-source model via Ollama), and either keeps them with a sublabel or moves them to Trash. One account at a time, debuggable, with a Streamlit UI for review.
+<p align="center">
+  <a href="#quick-start"><img alt="Quick start" src="https://img.shields.io/badge/Quick%20start-9E3B2E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTIgMTV2NXMzLjAzLS41NSA0LTJjMS4wOC0xLjYyIDAtNSAwLTUiLz48cGF0aCBkPSJNNC41IDE2LjVjLTEuNSAxLjI2LTIgNS0yIDVzMy43NC0uNSA1LTJjLjcxLS44NC43LTIuMTMtLjA5LTIuOTFhMi4xOCAyLjE4IDAgMCAwLTIuOTEtLjA5Ii8%2BPHBhdGggZD0iTTkgMTJhMjIgMjIgMCAwIDEgMi0zLjk1QTEyLjg4IDEyLjg4IDAgMCAxIDIyIDJjMCAyLjcyLS43OCA3LjUtNiAxMWEyMi40IDIyLjQgMCAwIDEtNCAyeiIvPjxwYXRoIGQ9Ik05IDEySDRzLjU1LTMuMDMgMi00YzEuNjItMS4wOCA1IC4wNSA1IC4wNSIvPjwvZz48L3N2Zz4%3D&logoColor=white"></a>
+  <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/Changelog-1E2A38?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTUgMTJoLTUiLz48cGF0aCBkPSJNMTUgOGgtNSIvPjxwYXRoIGQ9Ik0xOSAxN1Y1YTIgMiAwIDAgMC0yLTJINCIvPjxwYXRoIGQ9Ik04IDIxaDEyYTIgMiAwIDAgMCAyLTJ2LTFhMSAxIDAgMCAwLTEtMUgxMWExIDEgMCAwIDAtMSAxdjFhMiAyIDAgMSAxLTQgMFY1YTIgMiAwIDEgMC00IDB2MmExIDEgMCAwIDAgMSAxaDMiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="SECURITY.md"><img alt="Security" src="https://img.shields.io/badge/Security-1E2A38?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMjAgMTNjMCA1LTMuNSA3LjUtNy42NiA4Ljk1YTEgMSAwIDAgMS0uNjctLjAxQzcuNSAyMC41IDQgMTggNCAxM1Y2YTEgMSAwIDAgMSAxLTFjMiAwIDQuNS0xLjIgNi4yNC0yLjcyYTEuMTcgMS4xNyAwIDAgMSAxLjUyIDBDMTQuNTEgMy44MSAxNyA1IDE5IDVhMSAxIDAgMCAxIDEgMXoiLz48cGF0aCBkPSJtOSAxMiAyIDIgNC00Ii8%2BPC9nPjwvc3ZnPg%3D%3D&logoColor=white"></a>
+</p>
 
-## What it does
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.webp">
+    <img src="docs/assets/readme/hero-light.webp" alt="Gmail Cleaner AI Streamlit setup screen with a Gmail account list, LLM provider and model selectors and an API key field" width="960">
+  </picture>
+</p>
 
-- Connects to Gmail via IMAP using App Passwords (no OAuth, no Google Cloud project).
-- Reads metadata for every mail across an account: sender, subject, headers.
-- Sends top senders to your chosen LLM for classification. Sender plus 3 sample subjects, no body.
-- Outputs editable allowed and disallowed lists per account.
-- Applies labels and moves disallowed mail to Trash via IMAP. Gmail auto-purges after 30 days.
-- Exports a Gmail filter XML you import once per account so future mail auto-routes without further LLM calls.
+Gmail Cleaner AI is a self-hosted tool that cleans up Gmail accounts by sender. It reads mail metadata over IMAP with App Passwords, asks an LLM you choose to classify the top senders, and writes editable allowed and disallowed lists for each account. You review the lists, then the tool applies labels and moves the unwanted mail to Trash. A Streamlit interface and the triage.py command line cover the same steps.
 
-## What it looks like
+---
 
-CLI:
+## Why Gmail Cleaner AI
 
-```
-$ python3 triage.py inventory primary@gmail.com
-Connecting to IMAP for primary@gmail.com...
-Total mail: 12,847
-  Fetching batch 1/26 (500 mails)...
-  ...
-Inventory: data/primary@gmail.com/inventory.json
-Report:    data/primary@gmail.com/report.md
+Four design choices shape how the tool treats your mail.
 
-$ python3 triage.py analyze primary@gmail.com
-Using model: claude-opus-4-7
-Mode: sender_subject, category source: preset
-Classifying batch 1/4 (50 senders)...
-Allowed list (132 senders):    data/primary@gmail.com/allowed.txt
-Disallowed list (68 senders):  data/primary@gmail.com/disallowed.txt
+|  |  |
+|---|---|
+| <img src="docs/assets/readme/icons/list-filter.svg" width="18" height="18" alt=""> **Classify senders once** | The tool classifies senders and applies each decision to all of their mail. The top 200 senders are classified by default and the long tail stays untouched until you run it again. |
+| <img src="docs/assets/readme/icons/key-round.svg" width="18" height="18" alt=""> **Your model, your key** | Any provider LiteLLM supports works: Anthropic, OpenAI, Gemini, Groq, Ollama and local OpenAI-compatible servers. Set `LLM_MODEL` and the matching key in [.env](.env.example). |
+| <img src="docs/assets/readme/icons/eye-off.svg" width="18" height="18" alt=""> **Choose what the model sees** | By default the model sees the sender and sample subjects. Sender-only mode sends less, and an opt-in mode adds the first lines of the body and skips senders that match security patterns. |
+| <img src="docs/assets/readme/icons/undo-2.svg" width="18" height="18" alt=""> **Recoverable cleanups** | Disallowed mail moves to Trash, where Gmail keeps it for 30 days. `triage.py undo` restores the last apply, and history snapshots save and restore your decisions. |
 
-$ python3 triage.py apply primary@gmail.com --dry-run
-# Preview: prints every KEEP/TRASH action without touching Gmail.
+## Features
 
-$ python3 triage.py apply primary@gmail.com
-# Live: applies labels, moves disallowed mail to Trash.
+**Triage**
 
-$ python3 triage.py undo primary@gmail.com
-# Restores last apply's trashed senders from Trash back to All Mail.
+- Reads sender, subject and headers for every mail in an account over IMAP.
+- Classifies the top senders through LiteLLM, with retry and backoff.
+- Three category sources: a 12-category preset, a schema the LLM drafts for your inbox, or plain keep and trash.
+- Re-classifies a selected subset while every other sender keeps its decision.
 
-$ python3 triage.py export-filters primary@gmail.com
-# Writes filters.xml for one-time import in Gmail settings.
+**Apply and recover**
 
-$ streamlit run app.py
-# Or open http://localhost:8501 and do all of the above in the UI.
-```
+- Applies labels and moves disallowed mail to Trash, with a dry run that prints every action first.
+- Restricts an apply to chosen categories.
+- Exports a Gmail filter XML so future mail routes without more LLM calls.
+- Saves, lists, restores and deletes history snapshots.
 
-A Streamlit screenshot will live in `demos/screenshot-streamlit.png` once a sanitized run has been done. See [`demos/README.md`](demos/README.md) for what to drop there.
+**Interface**
 
-## How it works
-
-```
-.env (App Passwords + LLM key)
-   |
-   v
-inventory   ->  IMAP read all mail  ->  inventory.json + report.md
-   |
-   v
-analyze     ->  LLM classifies top senders  ->  allowed.txt + disallowed.txt
-   |              (any LiteLLM-supported provider, see customize section)
-   v
-(you review the lists, edit if needed)
-   |
-   v
-apply       ->  IMAP applies labels and moves disallowed to Trash
-                     |
-                     v
-              Gmail auto-purges Trash after 30 days
-```
-
-Sender-centric: a typical inbox has a few hundred unique senders covering 90%+ of mail volume. Classify the senders once, apply the decision to all their mail. Only the top 200 senders are classified by default; the long tail stays untouched until you re-run.
+- Single-page Streamlit app with eleven provider presets and a cost preview before classifying.
+- Settings export and import to move your classify configuration between machines.
+- Command line with ten subcommands, from inventory to history-restore.
 
 ## Quick start
 
-```bash
+```sh
 git clone https://github.com/mertkayacs/gmail-cleaner-ai
 cd gmail-cleaner-ai
-bash install.sh                    # checks deps, copies .env.example, installs requirements
-# edit .env: pick LLM_MODEL, add the matching API key, add Gmail accounts
-python3 triage.py inventory <first-account>
-python3 triage.py analyze <first-account>
+bash install.sh
+# edit .env: LLM_MODEL, the matching API key and your Gmail accounts
+python3 triage.py inventory <account>
+python3 triage.py analyze <account>
 streamlit run app.py
 ```
 
-Prereqs: Python 3.10+, an LLM provider key (or Ollama locally), and Gmail App Passwords (`myaccount.google.com/apppasswords`, requires 2-Step Verification).
+Review `allowed.txt` and `disallowed.txt` under `data/<account>/`, then run `python3 triage.py apply <account> --dry-run` before the live apply.
 
-## Real examples
+### Requirements
 
-**Personal inbox with 8,000 mails.** 89% of mail came from 47 senders. Half were newsletters you forgot about. analyze proposes 23 keep / 24 trash. apply moves 4,200 mails to Trash. Inbox now usable.
+- Python 3.10 or newer. CI runs Python 3.11 and 3.12.
+- An LLM provider key, or Ollama running locally.
+- A Gmail App Password per account (needs 2-Step Verification), created at myaccount.google.com/apppasswords.
 
-**Work inbox with vendor noise.** Procurement vendors, marketing pings, and recruiter outreach drowning real PR replies. analyze tags `from:noreply@<vendor>` as junk_promo, keeps GitHub PR comments and direct sender mail. apply removes 1,800 noise mails.
+## FAQ
 
-**Old account about to be retired.** Bulk archive everything older than a year, label by category for posterity, leave Important/Starred mail alone.
+<details>
+<summary><b>Does my mail body go to the LLM?</b></summary>
 
-## How to customize
+By default the model receives the sender and up to three sample subjects. The body stays in Gmail unless you turn on the opt-in mode that adds the first lines of each body.
+</details>
 
-### Built-in providers (via LiteLLM)
+<details>
+<summary><b>Can I undo a cleanup?</b></summary>
 
-The classifier sits on top of [LiteLLM](https://github.com/BerriAI/litellm), which speaks 100+ provider APIs through one unified call. You pick a provider by setting `LLM_MODEL` to a model name with the right prefix.
+Yes. `python3 triage.py undo <account>` moves the trashed senders of the last apply from Trash back to All Mail.
+</details>
 
-| Provider | `LLM_MODEL` example | Env var |
-|---|---|---|
-| Anthropic | `claude-opus-4-7` | `ANTHROPIC_API_KEY` |
-| OpenAI | `gpt-4o` | `OPENAI_API_KEY` |
-| Gemini | `gemini/gemini-2.5-pro` | `GEMINI_API_KEY` |
-| Groq | `groq/llama-3.3-70b-versatile` | `GROQ_API_KEY` |
-| Together AI | `together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo` | `TOGETHERAI_API_KEY` |
-| OpenRouter | `openrouter/anthropic/claude-opus-4-7` | `OPENROUTER_API_KEY` |
-| Mistral | `mistral/mistral-large-latest` | `MISTRAL_API_KEY` |
-| Ollama (local) | `ollama/llama3.3` | none, `OLLAMA_HOST` for remote |
-| LM Studio / llama.cpp | `openai/<your-model>` + `LLM_BASE_URL=http://localhost:...` | `OPENAI_API_KEY` (any string for fully local) |
-| Anything else | See [LiteLLM provider docs](https://docs.litellm.ai/docs/providers) | |
+<details>
+<summary><b>Which models work?</b></summary>
 
-The Streamlit UI ships with eleven provider presets (Anthropic, OpenAI, Gemini, Groq, Together AI, OpenRouter, Mistral, Ollama, LM Studio, llama.cpp server, Custom). Each preset auto-fills the model prefix, a starter list of models, and the relevant key var. A free-text override lets you type any LiteLLM-supported model.
+Any model LiteLLM supports. Local servers use the `openai/` prefix with `LLM_BASE_URL`, and Ollama uses `ollama/`.
+</details>
 
-Sidebar also exposes batch sizes (sender batch, top-sender cap, IMAP fetch size) under "Advanced settings" so you can tune for very large or very small inboxes without editing code.
+<details>
+<summary><b>Do I need a Google Cloud project?</b></summary>
 
-### Use a different model or a custom endpoint
+No project is needed. The tool signs in over IMAP with an App Password.
+</details>
 
-You don't subclass anything. LiteLLM already speaks the provider; you just point it.
+## Documentation
 
-**Cloud provider:** set `LLM_MODEL` to any [LiteLLM-supported model name](https://docs.litellm.ai/docs/providers) and the matching key var. Example:
+- [Changelog](CHANGELOG.md)
+- [Design spec](specs/2026-05-08-design.md)
+- [Security policy](SECURITY.md)
 
-```bash
-# .env
-LLM_MODEL=groq/llama-3.3-70b-versatile
-GROQ_API_KEY=gsk_...
-```
+## Development
 
-**Local OpenAI-compatible server (LM Studio, llama.cpp, vLLM):** prefix your model with `openai/` and set `LLM_BASE_URL`.
-
-```bash
-# .env
-LLM_MODEL=openai/your-model-name
-LLM_BASE_URL=http://localhost:1234/v1
-OPENAI_API_KEY=any-non-empty-string
-```
-
-**Ollama:** prefix with `ollama/`, no key needed.
-
-```bash
-# .env
-LLM_MODEL=ollama/llama3.3
-# OLLAMA_HOST=http://localhost:11434   # only if Ollama is remote
-```
-
-**Edit the taxonomy** by changing the prompt in `triage.py:build_classification_prompt`. Categories are JSON strings the LLM emits, and the apply step uses them as Gmail labels.
-
-**Hard-rule safelist.** Add senders directly to `data/<account>/allowed.txt`. Bypasses the LLM and gets a guaranteed label.
-
-## Why it works
-
-- **Sender-centric, not per-mail.** Top 200 senders typically cover 90% of mail volume. Classify the senders once, apply the decision to all their mail.
-- **Mail body never leaves your machine.** Sender, subject, and sample subjects go to the LLM. The body stays in Gmail.
-- **Trash is recoverable.** Gmail keeps Trash for 30 days. Anything mis-classified can be restored within that window.
-- **Provider-agnostic.** You pick the model. Switch providers in `.env` without touching code.
-
-## Compared to alternatives
-
-| Tool | Self-hosted | Multi-account | LLM-driven | Cost | Where mail flows |
-|---|---|---|---|---|---|
-| **gmail-cleaner-ai** | Yes | Yes | Yes (your provider) | API usage only (~$0.05–0.20 per account on Anthropic) | Your machine + chosen LLM |
-| SaneBox | No | Yes | Heuristics | $60+/yr | Their servers |
-| Gmail filters (built-in) | Yes | Per account, manual | No (rules only) | Free | Google |
-| Cleanfox / Unroll.me | No | Yes | Heuristics | Free (resells data) | Their servers |
-| Hey by Basecamp | No | Single | Manual curation | $99/yr | Their servers |
-
-What gmail-cleaner-ai is **not** good for:
-
-- Real-time per-mail classification on incoming mail. This is a batch tool.
-- Composing or sending mail. Read-and-organize only.
-- Setups where you cannot run Python locally.
-- Inboxes under ~500 mails. The setup overhead outweighs the cleanup.
-
-## Running tests
-
-```bash
+```sh
 pip install -r requirements-dev.txt
 python3 -m pytest tests/
 ```
 
-23 tests in `tests/` cover the apply path (X-GM-RAW search, scope filter, STORE/MOVE error handling, crash-mid-loop log persistence), classifier retry/backoff, filters export from edited lists, header parsing, security-pattern sender skip, and undo. Add a regression test when you change behavior in `triage.py` or `lib/classifier.py`.
+The suite has 33 tests covering apply, classifier retry, filter export, helpers, undo and history.
 
-## Roadmap
+## Contributing and security
 
-- Sample data in `demos/` after the first sanitized run.
-- Optional Gmail filter export from learned classifications, so filters do the ongoing work and the LLM only runs periodically.
-- Per-account configurable taxonomies.
-- Resume support for partial runs.
+Open an issue with a clear reproduction before sending a pull request. Report security problems as described in [SECURITY.md](SECURITY.md).
 
-## Contributing
+If Gmail Cleaner AI is useful to you, a ⭐ helps other people find it.
 
-Open an issue with a clear repro before sending a PR. Provider additions welcome — see the customization section above.
+## License
+
+[MIT](LICENSE). Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md).
+
+[![views](https://hits.sh/github.com/mertkayacs/gmail-cleaner-ai.svg?view=today-total&style=flat-square&label=views&color=9E3B2E&labelColor=1E2A38)](https://github.com/mertkayacs/gmail-cleaner-ai)
