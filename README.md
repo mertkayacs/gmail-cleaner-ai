@@ -49,6 +49,49 @@ Four design choices shape how the tool treats your mail.
 | <img src="docs/assets/readme/icons/eye-off.svg" width="18" height="18" alt=""> **Choose what the model sees** | By default the model sees the sender and sample subjects. Sender-only mode sends less, and an opt-in mode adds the first lines of the body and skips senders that match security patterns. |
 | <img src="docs/assets/readme/icons/undo-2.svg" width="18" height="18" alt=""> **Recoverable cleanups** | Disallowed mail moves to Trash, where Gmail keeps it for 30 days. `triage.py undo` restores the last apply, and history snapshots save and restore your decisions. |
 
+## A quick tour
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tour/setup-dark.webp">
+        <img src="docs/assets/readme/tour/setup-light.webp" alt="Gmail Cleaner AI setup card with an account list, provider and model selectors and an API key field">
+      </picture>
+      <h3>Setup screen</h3>
+      Add Gmail accounts, pick a provider and model, and save the API key.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tour/help-dark.webp">
+        <img src="docs/assets/readme/tour/help-light.webp" alt="Terminal output of triage.py --help listing the ten subcommands">
+      </picture>
+      <h3>Command line</h3>
+      triage.py has ten subcommands, from inventory to history-restore.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tour/classifier-dark.webp">
+        <img src="docs/assets/readme/tour/classifier-light.webp" alt="Code card of lib/classifier.py with the LiteLLM completion call and retry loop">
+      </picture>
+      <h3>The classifier</h3>
+      A failed LLM call is retried up to three times with growing pauses before the last error is raised.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tour/tests-dark.webp">
+        <img src="docs/assets/readme/tour/tests-light.webp" alt="Terminal output of pytest showing 33 passed">
+      </picture>
+      <h3>Test suite</h3>
+      33 tests cover apply, classifier retry, filter export, helpers, undo and history.
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>The setup screen and the terminal cards come from local runs. Code cards show the files as they are in the repository.</sub></p>
+
 ## Features
 
 **Triage**
