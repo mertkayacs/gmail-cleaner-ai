@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Triage thousands of mails by sender. Keep the ones that matter.</h1>
+<h1 align="center">Triage thousands of mails by sender.<br>Keep the ones that matter.</h1>
 
 <p align="center">
   Sender-level Gmail cleanup with the LLM of your choice.<br>
@@ -82,10 +82,10 @@ Four design choices shape how the tool treats your mail.
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tour/tests-dark.webp">
-        <img src="docs/assets/readme/tour/tests-light.webp" alt="Terminal output of pytest showing 33 passed">
+        <img src="docs/assets/readme/tour/tests-light.webp" alt="Terminal output of pytest -v listing ten passing classifier and apply tests">
       </picture>
       <h3>Test suite</h3>
-      33 tests cover apply, classifier retry, filter export, helpers, undo and history.
+      A verbose run of the classifier and apply tests, ten of the 33 in the suite.
     </td>
   </tr>
 </table>
