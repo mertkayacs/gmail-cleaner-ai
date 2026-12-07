@@ -33,3 +33,7 @@ If you fork or deploy this for someone else:
 - Keep `.env` out of any shared drive or backup that other people can read.
 - Rotate the App Password if you ever paste it somewhere it shouldn't have gone (logs, screenshots, chat). Generation is free at https://myaccount.google.com/apppasswords.
 - Use a provider key with usage limits (most providers let you cap monthly spend) so a runaway loop can't drain your account.
+
+## Suspicious comments
+
+If you see a comment that asks you to run a command, download a file, or visit a shortened link, do not follow it. Report it with **Report content** on the comment, or tell me through **Report a vulnerability**. Comments like that are removed automatically.
