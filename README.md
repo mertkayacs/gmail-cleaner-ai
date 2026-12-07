@@ -36,6 +36,10 @@
 
 Gmail Cleaner AI is a self-hosted tool that cleans up Gmail accounts by sender. It reads mail metadata over IMAP with App Passwords, asks an LLM you choose to classify the top senders, and writes editable allowed and disallowed lists for each account. You review the lists, then the tool applies labels and moves the unwanted mail to Trash. A Streamlit interface and the triage.py command line cover the same steps.
 
+<p align="center">
+  <a href="https://github.com/mertkayacs/gmail-cleaner-ai/graphs/contributors"><img src="https://contrib.rocks/image?repo=mertkayacs/gmail-cleaner-ai" alt="Avatars of the people who contributed to Gmail Cleaner AI"></a>
+</p>
+
 ---
 
 ## Why Gmail Cleaner AI
