@@ -15,6 +15,7 @@
 <p align="center">
   <a href="CHANGELOG.md"><img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-9E3B2E?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square"></a>
+  <a href="https://github.com/mertkayacs/gmail-cleaner-ai/actions/workflows/test.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mertkayacs/gmail-cleaner-ai/test.yml?branch=master&style=flat-square&label=CI"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python%203.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
   <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white">
   <img alt="33 passing tests" src="https://img.shields.io/badge/tests-33%20passing-2F6B4F?style=flat-square">
@@ -183,10 +184,14 @@ The suite has 33 tests covering apply, classifier retry, filter export, helpers,
 
 Open an issue with a clear reproduction before sending a pull request. Report security problems as described in [SECURITY.md](SECURITY.md).
 
+New here? Pick an issue labelled [good first issue](https://github.com/mertkayacs/gmail-cleaner-ai/labels/good%20first%20issue) or [help wanted](https://github.com/mertkayacs/gmail-cleaner-ai/labels/help%20wanted) and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 If Gmail Cleaner AI is useful to you, a ⭐ helps other people find it.
 
 ## License
 
 [MIT](LICENSE). Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md).
+
+**More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=gmail-cleaner-ai-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=gmail-cleaner-ai-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/gmail-cleaner-ai.svg?view=today-total&style=flat-square&label=views&color=9E3B2E&labelColor=1E2A38)](https://github.com/mertkayacs/gmail-cleaner-ai)
