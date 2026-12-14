@@ -4,4 +4,4 @@ pandas>=3.1.2
 
 # LiteLLM speaks 100+ provider APIs through one unified call.
 # No need to install per-provider SDKs.
-litellm>=1.112.2
+litellm>=1.113.2
