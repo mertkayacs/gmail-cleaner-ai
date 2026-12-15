@@ -43,6 +43,14 @@ Gmail Cleaner AI is a self-hosted tool that cleans up Gmail accounts by sender. 
 
 ---
 
+## Sponsors
+
+Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI)**
+
+We need your support to share this work with the world.
+
+<a href="mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI"><img src="https://raw.githubusercontent.com/EschatiaLabs/.github/main/assets/sponsor/your-logo-en.svg" alt="Your logo here" width="240" height="80"></a>
+
 ## Why Gmail Cleaner AI
 
 Four design choices shape how the tool treats your mail.
@@ -195,3 +203,7 @@ If Gmail Cleaner AI is useful to you, a ⭐ helps other people find it.
 **More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=gmail-cleaner-ai-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=gmail-cleaner-ai-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/gmail-cleaner-ai.svg?view=today-total&style=flat-square&label=views&color=9E3B2E&labelColor=1E2A38)](https://github.com/mertkayacs/gmail-cleaner-ai)
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI) and see your company or product here.</sub>
