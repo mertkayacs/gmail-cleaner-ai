@@ -43,13 +43,7 @@ Gmail Cleaner AI is a self-hosted tool that cleans up Gmail accounts by sender. 
 
 ---
 
-## Sponsors
-
-Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI)**
-
-We need your support to share this work with the world.
-
-<a href="mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI"><img src="https://raw.githubusercontent.com/EschatiaLabs/.github/main/assets/sponsor/your-logo-en.svg" alt="Your logo here" width="240" height="80"></a>
+> Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Gmail%20Cleaner%20AI)**
 
 ## Why Gmail Cleaner AI
 
