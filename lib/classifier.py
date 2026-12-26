@@ -77,7 +77,7 @@ class Classifier:
                 resp = self._completion(**kwargs)
                 text = resp.choices[0].message.content or ""
                 return _extract_json(text)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 last_err = e
                 if attempt < MAX_RETRIES - 1:
                     time.sleep(2 ** attempt)

@@ -1,6 +1,5 @@
 """Tests for cmd_apply: IMAP search semantics, error handling, log behavior."""
 
-from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest

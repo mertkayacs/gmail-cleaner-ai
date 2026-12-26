@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import UTC
 from pathlib import Path
 
 import pandas as pd
@@ -96,7 +97,7 @@ def run_subcommand(cmd, args, status_placeholder):
         "APPLY_CATEGORIES",
     ]
     for key in passthrough:
-        if key in st.session_state and st.session_state[key]:
+        if st.session_state.get(key):
             env[key] = str(st.session_state[key])
     full = [sys.executable, str(ROOT / "triage.py"), cmd] + args
     proc = subprocess.Popen(
@@ -201,12 +202,12 @@ def estimate_classify_cost(model: str, sample_prompt: str, n_batches: int) -> st
     has no known pricing (Ollama, LM Studio, custom local servers) so the
     caller can suppress the line entirely."""
     try:
-        from litellm import token_counter, model_cost
-    except Exception:
+        from litellm import model_cost, token_counter
+    except Exception:  # noqa: BLE001
         return ""
     try:
         in_per = token_counter(model=model, text=sample_prompt)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return ""
     in_total = in_per * n_batches
     # Output JSON is short relative to input. ~800 tokens per batch is a
@@ -376,33 +377,32 @@ with st.container(border=True):
         add_form_container = (
             st.expander("add another account") if accounts_full else st.container()
         )
-        with add_form_container:
-            with st.form("add_acc_form", clear_on_submit=True, border=False):
-                st.caption(
-                    "Generate an App Password at [myaccount.google.com/apppasswords]"
-                    "(https://myaccount.google.com/apppasswords). Requires 2-Step Verification. "
-                    "Saved to your local `.env` (gitignored)."
-                )
-                new_email = st.text_input("Gmail address", placeholder="you@gmail.com")
-                new_pass = st.text_input(
-                    "App Password",
-                    type="password",
-                    placeholder="16-char password from Google",
-                )
-                if st.form_submit_button("Add account", use_container_width=True, type="primary"):
-                    if not new_email or not new_pass:
-                        st.error("Email and App Password both required.")
+        with add_form_container, st.form("add_acc_form", clear_on_submit=True, border=False):
+            st.caption(
+                "Generate an App Password at [myaccount.google.com/apppasswords]"
+                "(https://myaccount.google.com/apppasswords). Requires 2-Step Verification. "
+                "Saved to your local `.env` (gitignored)."
+            )
+            new_email = st.text_input("Gmail address", placeholder="you@gmail.com")
+            new_pass = st.text_input(
+                "App Password",
+                type="password",
+                placeholder="16-char password from Google",
+            )
+            if st.form_submit_button("Add account", use_container_width=True, type="primary"):
+                if not new_email or not new_pass:
+                    st.error("Email and App Password both required.")
+                else:
+                    slot = next_account_slot()
+                    if slot is None:
+                        st.error("Account limit reached (20).")
                     else:
-                        slot = next_account_slot()
-                        if slot is None:
-                            st.error("Account limit reached (20).")
-                        else:
-                            update_env({
-                                f"GMAIL_ACCOUNT_{slot}": new_email.strip(),
-                                f"GMAIL_APPPASS_{slot}": new_pass.strip(),
-                            })
-                            st.success(f"Saved {new_email.strip()}.")
-                            st.rerun()
+                        update_env({
+                            f"GMAIL_ACCOUNT_{slot}": new_email.strip(),
+                            f"GMAIL_APPPASS_{slot}": new_pass.strip(),
+                        })
+                        st.success(f"Saved {new_email.strip()}.")
+                        st.rerun()
 
     # ---- LLM provider ----
     with setup_col_llm:
@@ -498,7 +498,7 @@ with st.container(border=True):
                 _target = min(_inv_data.get("unique_senders", 200), 200)
                 _auto_batch_default = max(1, min(500, _target // 5))
                 break
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     with st.expander("advanced (batch sizes)"):
@@ -643,7 +643,7 @@ with st.container(border=True):
                 _cats_data = json.loads(_cats_file.read_text())
                 _cat_names = ", ".join(c.get("name", "?") for c in _cats_data.get("categories", []))
                 st.caption(f"Custom categories: {_cat_names} (drafted {file_age(_cats_file)})")
-            except Exception:
+            except Exception:  # noqa: BLE001
                 st.caption("categories.json present but unreadable.")
         else:
             st.caption("No custom categories yet. Click 'draft categories' to generate them from your top senders.")
@@ -707,7 +707,7 @@ with st.container(border=True):
         if category_source == "llm_generated" and _cats_file.exists():
             try:
                 _custom_cats = json.loads(_cats_file.read_text()).get("categories", [])
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         _sample_prompt = ""
         if _sample_pairs:
@@ -1080,12 +1080,12 @@ with st.container(border=True):
     )
 
     def _build_settings_xml():
+        from datetime import datetime as _dt
         from xml.sax.saxutils import escape as _xe
-        from datetime import datetime as _dt, timezone as _tz
         parts = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<gmail-cleaner-ai-settings>',
-            f'  <generated_at>{_dt.now(_tz.utc).isoformat()}</generated_at>',
+            f'  <generated_at>{_dt.now(UTC).isoformat()}</generated_at>',
             '  <classify>',
             f'    <mode>{_xe(str(st.session_state.get("CLASSIFY_MODE", "sender_subject")))}</mode>',
             f'    <category_source>{_xe(str(st.session_state.get("CATEGORY_SOURCE", "preset")))}</category_source>',
@@ -1106,7 +1106,7 @@ with st.container(border=True):
                         f' disposition="{_xe(str(_c.get("disposition", "keep")))}"/>'
                     )
                 parts.append('  </categories>')
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         parts.append('</gmail-cleaner-ai-settings>')
         return "\n".join(parts) + "\n"
@@ -1159,7 +1159,7 @@ with st.container(border=True):
                         }, indent=2))
                 st.success("Settings applied.")
                 st.rerun()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 st.error(f"Could not parse settings.xml: {e}")
 
 
