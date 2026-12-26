@@ -1,7 +1,6 @@
 """Tests for cmd_export_filters: must reflect edited list files, not stale JSON."""
 
 import json
-from pathlib import Path
 
 import pytest
 

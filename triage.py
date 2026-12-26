@@ -24,10 +24,9 @@ import imaplib
 import json
 import os
 import re
-import sys
 import textwrap
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email import message_from_bytes
 from email.utils import parseaddr
 from pathlib import Path
@@ -268,7 +267,7 @@ def cmd_inventory(account_email):
     finally:
         try:
             conn.logout()
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
     out_dir = DATA_DIR / email_addr
@@ -277,7 +276,7 @@ def cmd_inventory(account_email):
     top_set = dict(senders.most_common(TOP_SENDER_CAP))
     inventory = {
         "account": email_addr,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "total_mails": total,
         "unique_senders": len(senders),
         "unique_domains": len(domains),
@@ -444,7 +443,7 @@ def cmd_analyze(account_email):
     # so previously-classified senders survive untouched. Empty value means
     # full classify (default). Comma-separated emails, lowercased.
     selected_env = os.environ.get("SENDERS", "").strip()
-    selected_set = set(s.strip().lower() for s in selected_env.split(",") if s.strip())
+    selected_set = {s.strip().lower() for s in selected_env.split(",") if s.strip()}
     if selected_set:
         top_senders = [(s, c) for s, c in top_senders if s.lower() in selected_set]
         print(f"Hybrid re-classify: {len(top_senders)} selected sender(s).")
@@ -466,7 +465,7 @@ def cmd_analyze(account_email):
         if cats_file.exists():
             try:
                 custom_categories = json.loads(cats_file.read_text()).get("categories", [])
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 print(f"Could not load categories.json: {e}. Falling back to preset.")
         else:
             print(f"No categories.json at {cats_file}. Falling back to preset.")
@@ -486,7 +485,7 @@ def cmd_analyze(account_email):
         )
         try:
             classifications = classifier.classify_batch(prompt)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"  Classifier error: {e}")
             continue
         # Normalize binary-mode output (CATEGORY_SOURCE=none) into the same
@@ -511,7 +510,7 @@ def cmd_analyze(account_email):
                 merged.update(all_classifications)
                 all_classifications = merged
                 print(f"Merged with {len(prior)} prior assignments.")
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 print(f"Could not merge prior assignments: {e}")
 
     by_category = defaultdict(list)
@@ -590,7 +589,7 @@ def cmd_propose_categories(account_email):
         """)
     try:
         result = classifier.classify_batch(prompt)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise SystemExit(f"Classifier error: {e}")
 
     # classify_batch returns dict; the proposal is wrapped in "categories" key.
@@ -601,7 +600,7 @@ def cmd_propose_categories(account_email):
     out_dir.mkdir(parents=True, exist_ok=True)
     cats_file = out_dir / "categories.json"
     cats_file.write_text(json.dumps({
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "model": classifier.model,
         "from_n_senders": len(top_senders),
         "categories": categories,
@@ -633,8 +632,8 @@ def parse_list_file(path):
 def build_filter_xml(assignments, account_email):
     """Build a Gmail filter export XML from per-sender classifications."""
     from xml.sax.saxutils import escape
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    ts = int(datetime.now(timezone.utc).timestamp())
+    now_iso = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = int(datetime.now(UTC).timestamp())
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -730,7 +729,7 @@ def cmd_apply(account_email, dry_run):
         allowed = {}
         disallowed = {}
     elif scope_env:
-        scope = set(c.strip() for c in scope_env.split(",") if c.strip())
+        scope = {c.strip() for c in scope_env.split(",") if c.strip()}
         def _in_scope(sublabel):
             cat = sublabel.split("/", 1)[0].strip() if "/" in sublabel else sublabel.strip()
             return cat in scope
@@ -757,7 +756,7 @@ def cmd_apply(account_email, dry_run):
     failures = 0
     with log_path.open("a") as log_file:
         log_file.write(f"\n# Apply log: {email_addr}\n")
-        log_file.write(f"# {datetime.now(timezone.utc).isoformat()}\n")
+        log_file.write(f"# {datetime.now(UTC).isoformat()}\n")
         log_file.write(f"# dry_run: {dry_run}\n\n")
         log_file.flush()
 
@@ -820,7 +819,7 @@ def cmd_apply(account_email, dry_run):
         finally:
             try:
                 conn.logout()
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     summary = "Dry run complete" if dry_run else "Apply complete"
@@ -886,7 +885,7 @@ def cmd_undo(account_email, dry_run):
     restored = 0
     with log_path.open("a") as log_file:
         log_file.write(f"\n# Undo log: {email_addr}\n")
-        log_file.write(f"# {datetime.now(timezone.utc).isoformat()}\n\n")
+        log_file.write(f"# {datetime.now(UTC).isoformat()}\n\n")
         log_file.flush()
 
         def _record(msg):
@@ -920,7 +919,7 @@ def cmd_undo(account_email, dry_run):
         finally:
             try:
                 conn.logout()
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     summary = f"Restored {restored} mails total"
@@ -948,7 +947,7 @@ def _history_dir(account_email):
 
 
 def _stamp():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M%S")
+    return datetime.now(UTC).strftime("%Y-%m-%d_%H%M%S")
 
 
 def cmd_history_save(account_email, label=None):
