@@ -105,3 +105,57 @@ def test_undo_searches_trash_and_moves_back(acc_with_trash_log, monkeypatch, cap
 
     log_text = (acc_dir / "applied.log").read_text()
     assert "RESTORED" in log_text
+
+
+@pytest.fixture
+def acc_with_two_sessions(monkeypatch, tmp_path):
+    acc = "test@gmail.com"
+    acc_dir = tmp_path / acc
+    acc_dir.mkdir()
+    (acc_dir / "applied.log").write_text(
+        "\n# Apply log: test@gmail.com\n"
+        "# 2026-05-01T12:00:00+00:00\n"
+        "# dry_run: False\n\n"
+        "  TRASH older@example.com (2 mails) -> label 'Junk/Promo', move to Trash\n"
+        "\n# Apply log: test@gmail.com\n"
+        "# 2026-05-08T15:30:00+00:00\n"
+        "# dry_run: False\n\n"
+        "  TRASH newer-1@example.com (4 mails) -> label 'Junk/Promo', move to Trash\n"
+        "  TRASH newer-2@example.com (1 mail) -> label 'Junk/Promo', move to Trash\n"
+    )
+    monkeypatch.setattr(triage, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(triage, "load_account", lambda e: (acc, "fakepass"))
+    return acc, acc_dir
+
+
+def test_undo_list_shows_all_sessions(acc_with_two_sessions, monkeypatch, capsys):
+    acc, _ = acc_with_two_sessions
+    conn = MagicMock()
+    monkeypatch.setattr(triage, "imap_connect", lambda *a, **kw: conn)
+
+    triage.cmd_undo(acc, dry_run=True, list_sessions=True)
+    out = capsys.readouterr().out
+    assert "Session 1: 2026-05-01T12:00:00+00:00 (1 sender)" in out
+    assert "Session 2: 2026-05-08T15:30:00+00:00 (2 senders)" in out
+    assert "DRY RUN" in out
+    conn.select.assert_not_called()
+
+
+def test_undo_session_restores_older_session_and_default_restores_latest(acc_with_two_sessions, monkeypatch, capsys):
+    acc, _ = acc_with_two_sessions
+    conn = MagicMock()
+    monkeypatch.setattr(triage, "imap_connect", lambda *a, **kw: conn)
+
+    triage.cmd_undo(acc, dry_run=True, session=1)
+    older_out = capsys.readouterr().out
+    assert "older@example.com" in older_out
+    assert "newer-1@example.com" not in older_out
+
+    triage.cmd_undo(acc, dry_run=True)
+    latest_out = capsys.readouterr().out
+    assert "newer-1@example.com" in latest_out
+    assert "newer-2@example.com" in latest_out
+    assert "older@example.com" not in latest_out
+
+    with pytest.raises(SystemExit, match="Session 3 not found"):
+        triage.cmd_undo(acc, dry_run=True, session=3)

@@ -830,6 +830,34 @@ def cmd_apply(account_email, dry_run):
 
 # -------------------- Undo ----------------------------------------------------
 
+def parse_apply_sessions(log_path):
+    """Return list of apply sessions from applied.log in chronological order.
+
+    Each entry is {"index": 1-based int, "timestamp": str, "actions": [(sender, count), ...]}.
+    """
+    if not log_path.exists():
+        return []
+    text = log_path.read_text()
+    marker = "# Apply log:"
+    parts = text.split(marker)
+    sessions = []
+    for block in parts[1:]:
+        lines = block.splitlines()
+        timestamp = ""
+        for line in lines[1:4]:
+            stripped = line.strip()
+            if stripped.startswith("# ") and not stripped.startswith("# dry_run:"):
+                timestamp = stripped[2:].strip()
+                break
+        actions = []
+        for line in lines:
+            m = re.match(r"\s+TRASH\s+(\S+)\s+\((\d+)\s+mails?\)", line)
+            if m:
+                actions.append((m.group(1), int(m.group(2))))
+        sessions.append({"index": len(sessions) + 1, "timestamp": timestamp, "actions": actions})
+    return sessions
+
+
 def parse_last_trash_actions(log_path):
     """Return [(sender, mail_count), ...] from the most recent apply session.
 
@@ -837,36 +865,45 @@ def parse_last_trash_actions(log_path):
     the last header forward count, since older sessions may have already been
     purged from Gmail's 30-day Trash window.
     """
-    if not log_path.exists():
-        return []
-    text = log_path.read_text()
-    marker = "# Apply log:"
-    idx = text.rfind(marker)
-    if idx == -1:
-        return []
-    last_block = text[idx:]
-    out = []
-    for line in last_block.splitlines():
-        m = re.match(r"\s+TRASH\s+(\S+)\s+\((\d+)\s+mails?\)", line)
-        if m:
-            out.append((m.group(1), int(m.group(2))))
-    return out
+    sessions = parse_apply_sessions(log_path)
+    return sessions[-1]["actions"] if sessions else []
 
 
-def cmd_undo(account_email, dry_run):
-    """Restore last apply's trashed mail by moving it back from Trash to All Mail.
+def cmd_undo(account_email, dry_run, list_sessions=False, session=None):
+    """Restore an apply session's trashed mail by moving it back from Trash to All Mail.
 
-    Reads applied.log to find the senders trashed in the most recent apply
-    session, then for each one searches the Trash folder (X-GM-RAW exact
-    from:) and MOVEs the matches back to All Mail. Mail purged after Gmail's
-    30-day window is silently skipped.
+    Reads applied.log to find the senders trashed in the selected apply
+    session (most recent by default), then for each one searches the Trash
+    folder (X-GM-RAW exact from:) and MOVEs the matches back to All Mail.
+    Mail purged after Gmail's 30-day window is silently skipped.
     """
     out_dir = DATA_DIR / account_email
     log_path = out_dir / "applied.log"
-    actions = parse_last_trash_actions(log_path)
+    sessions = parse_apply_sessions(log_path)
+    if list_sessions:
+        if not sessions:
+            print(f"No apply sessions in {log_path}.")
+            return
+        for entry in sessions:
+            ts = entry["timestamp"] or "unknown time"
+            count = len(entry["actions"])
+            print(f"Session {entry['index']}: {ts} ({count} sender{'s' if count != 1 else ''})")
+        if dry_run:
+            print("\nDRY RUN: no IMAP changes.")
+        return
+
+    if session is None:
+        actions = sessions[-1]["actions"] if sessions else []
+    else:
+        if session < 1 or session > len(sessions):
+            raise SystemExit(
+                f"Session {session} not found in {log_path} (valid range: 1-{len(sessions)})."
+            )
+        actions = sessions[session - 1]["actions"]
     if not actions:
+        label = f"session {session}" if session is not None else "last apply session"
         raise SystemExit(
-            f"No TRASH actions in last apply session at {log_path}."
+            f"No TRASH actions in {label} at {log_path}."
         )
 
     print(f"Will restore mail from {len(actions)} sender(s):")
@@ -1042,9 +1079,11 @@ def main():
     p_pc = sub.add_parser("propose-categories", help="Draft a per-user category schema via LLM (writes categories.json)")
     p_pc.add_argument("account", help="Gmail account email")
 
-    p_un = sub.add_parser("undo", help="Restore last apply's trashed mail from Trash back to All Mail")
+    p_un = sub.add_parser("undo", help="Restore an apply session's trashed mail from Trash back to All Mail")
     p_un.add_argument("account", help="Gmail account email")
     p_un.add_argument("--dry-run", action="store_true", help="Show actions, do not modify")
+    p_un.add_argument("--list", action="store_true", help="List recorded apply sessions with timestamps and sender counts")
+    p_un.add_argument("--session", type=int, default=None, help="Restore the given 1-based session number instead of the latest")
 
     p_hs = sub.add_parser("history-save", help="Snapshot decision files + filters.xml under history/<timestamp>/")
     p_hs.add_argument("account", help="Gmail account email")
@@ -1073,7 +1112,7 @@ def main():
     elif args.cmd == "propose-categories":
         cmd_propose_categories(args.account)
     elif args.cmd == "undo":
-        cmd_undo(args.account, dry_run=args.dry_run)
+        cmd_undo(args.account, dry_run=args.dry_run, list_sessions=args.list, session=args.session)
     elif args.cmd == "history-save":
         cmd_history_save(args.account, label=args.label)
     elif args.cmd == "history-list":
