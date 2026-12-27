@@ -152,7 +152,7 @@ By default the model receives the sender and up to three sample subjects. The bo
 <details>
 <summary><b>Can I undo a cleanup?</b></summary>
 
-Yes. `python3 triage.py undo <account>` moves the trashed senders of the last apply from Trash back to All Mail.
+Yes. `python3 triage.py undo <account>` moves the trashed senders of the last apply from Trash back to All Mail. Pass `--list` to see earlier recorded sessions and `--session N` to restore a specific one.
 </details>
 
 <details>
