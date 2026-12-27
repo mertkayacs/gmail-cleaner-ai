@@ -159,3 +159,31 @@ def test_undo_session_restores_older_session_and_default_restores_latest(acc_wit
 
     with pytest.raises(SystemExit, match="Session 3 not found"):
         triage.cmd_undo(acc, dry_run=True, session=3)
+
+
+def test_undo_skips_dry_run_sessions(monkeypatch, tmp_path, capsys):
+    acc = "test@gmail.com"
+    acc_dir = tmp_path / acc
+    acc_dir.mkdir()
+    (acc_dir / "applied.log").write_text(
+        "\n# Apply log: test@gmail.com\n"
+        "# 2026-05-01T12:00:00+00:00\n"
+        "# dry_run: False\n\n"
+        "  TRASH real@example.com (2 mails) -> label 'Junk/Promo', move to Trash\n"
+        "\n# Apply log: test@gmail.com\n"
+        "# 2026-05-02T12:00:00+00:00\n"
+        "# dry_run: True\n\n"
+        "  TRASH dry@example.com (5 mails) -> label 'Junk/Promo', move to Trash\n"
+    )
+    monkeypatch.setattr(triage, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(triage, "load_account", lambda e: (acc, "fakepass"))
+
+    triage.cmd_undo(acc, dry_run=True, list_sessions=True)
+    listed = capsys.readouterr().out
+    assert "Session 1: 2026-05-01T12:00:00+00:00 (1 sender)" in listed
+    assert "Session 2" not in listed
+
+    triage.cmd_undo(acc, dry_run=True)
+    out = capsys.readouterr().out
+    assert "real@example.com" in out
+    assert "dry@example.com" not in out

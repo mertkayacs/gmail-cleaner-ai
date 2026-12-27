@@ -843,6 +843,8 @@ def parse_apply_sessions(log_path):
     sessions = []
     for block in parts[1:]:
         lines = block.splitlines()
+        if "# dry_run: True" in lines[:4]:
+            continue  # a dry run moved nothing, so there is nothing to restore
         timestamp = ""
         for line in lines[1:4]:
             stripped = line.strip()
