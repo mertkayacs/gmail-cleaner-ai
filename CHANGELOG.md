@@ -2,6 +2,18 @@
 
 All notable changes to this project. Versions follow semver (MAJOR.MINOR.PATCH).
 
+## [0.2.0](https://github.com/mertkayacs/gmail-cleaner-ai/compare/v0.1.0...v0.2.0) (2026-12-30)
+
+
+### Features
+
+* **undo:** list apply sessions and restore an earlier session ([#15](https://github.com/mertkayacs/gmail-cleaner-ai/issues/15)) ([13cd481](https://github.com/mertkayacs/gmail-cleaner-ai/commit/13cd4810842aeddc2077c199b11b375c59aadbe2)), closes [#7](https://github.com/mertkayacs/gmail-cleaner-ai/issues/7)
+
+
+### Bug Fixes
+
+* **lint:** resolve ruff findings in app, triage, classifier and tests ([#13](https://github.com/mertkayacs/gmail-cleaner-ai/issues/13)) ([0769efb](https://github.com/mertkayacs/gmail-cleaner-ai/commit/0769efb8b310064d4c9fd561b92a75bafb88eb22))
+
 ## [Unreleased]
 
 Nothing yet.
